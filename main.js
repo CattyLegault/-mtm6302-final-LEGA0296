@@ -21,6 +21,7 @@ const classes = [
   { name: "Barbarian", hitdie: 12 },
 ];
 
+// add const to stats
 const stats = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
 
 // create event listener
@@ -30,3 +31,14 @@ $createButton.addEventListener("click", async () => {
   const characterRace = document.getElementById("character-race").value;
   const hp = $hpInput.value;
 });
+
+// functions
+function getModifier(score) {
+  return Math.floor((score - 10) / 2);
+}
+
+function generateCharacter() {
+  //  select an index from each array
+  const randomClass = classes[Math.floor(Math.random() * classes.length)];
+  const randomRace = racees[Math.floor(Math.random() * races.length)];
+}

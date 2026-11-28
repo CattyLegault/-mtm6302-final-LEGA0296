@@ -18,11 +18,15 @@
             <aside id="main-section" class="main-section">
                 <section id="character-section" class="character-section">
                     <p>This is where you can view and manage your character's details.</p>
-                    <f orm id="character-form">
+                    <form id="character-form">
                         <label for="character-name">Character Name:</label>
                         <input type="text" id="character-name" name="character-name" required>
                         <label for="character-class">Character Class:</label>
                         <input type="text" id="character-class" name="character-class" required>
+                        <label for="character-class">Character Race:</label>
+                        <input type="text" id="character-race" name="character-race" required>
+                    </form>
+                    <form>
                         <label for="hp">HP</label><select id="hp-input" name="hp">
                             <option value="number">5</option>
                             <option value="number">10</option>
@@ -30,19 +34,16 @@
                             <option value="number">20</option>
                             <option value="number">25</option>
                             <option value="number">25</option>
+                            <option value="number">30</option>
                         </select>
-                        <div id="character-display">
-                            <div id="character-image"></div>
-                        </div>
-                        <!-- Character form for adding/editing character information -->
-                        <!-- buttons -->
-                        <button id="create-character-btn">Create Character</button>
-                        <button id="save-character-btn">Save Character</button>
-                        </form>
+                    </form>
+                    <!-- Character form for adding/editing character information -->
+                    <!-- buttons -->
+                    <button id="create-character-btn">Create Character</button>
+                    <button id="save-character-btn">Save Character</button>
                 </section>
             </aside>
         </div>
-
 </body>
 
 <script src="main.js"></script>
