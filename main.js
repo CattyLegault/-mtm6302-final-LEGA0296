@@ -36,4 +36,18 @@ function getModifier(score) {
   return Math.floor((score - 10) / 2);
 }
 
+let count = 0;
+const countDisplay = document.getElementById("count");
+
+document.getElementById("increment").addEventListener("click", () => {
+  count++;
+  countDisplay.textContent = count;
+});
+
+document.getElementById("decrement").addEventListener("click", () => {
+  if (count > 0) {
+    count--;
+    countDisplay.textContent = count;
+  }
+});
 // Modifiers
