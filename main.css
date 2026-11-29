@@ -81,6 +81,20 @@ form {
 #character-display p {
   margin: 0.5rem 0;
 }
+
+#save-character-btn {
+  background-color: #0056b3;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#save-character-btn:hover {
+  background-color: #007bff;
+}
+
 #create-character-btn {
   background-color: #0056b3;
   color: #fff;

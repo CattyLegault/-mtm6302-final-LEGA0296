@@ -1,9 +1,8 @@
 // add const for each element
-const $imageContainer = document.getElementById("image-display");
 const $createButton = document.getElementById("create-character-btn");
 const $saveButton = document.getElementById("save-character-btn");
 const $hpInput = document.getElementById("hp-input");
-const $imageDisplay = document.getElementById("character-image");
+const $characterImage = document.getElementById("character-display");
 
 // add arrays for the classes
 const classes = [
@@ -40,5 +39,10 @@ function getModifier(score) {
 function generateCharacter() {
   //  select an index from each array
   const randomClass = classes[Math.floor(Math.random() * classes.length)];
-  const randomRace = racees[Math.floor(Math.random() * races.length)];
+  const randomRace = race[Math.floor(Math.random() * races.length)];
+  const randomBackground =
+    background[Math.floor(Math.random() * backgrounds.length)];
+  const randomAlignment =
+    alignments[Math.floor(Math.random() * alignments.length)];
+  return [randomClass, randomRace, randomBackground, randomAlignment];
 }
