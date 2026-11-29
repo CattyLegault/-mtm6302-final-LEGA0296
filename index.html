@@ -19,24 +19,26 @@
                 <section id="character-section" class="character-section">
                     <p>This is where you can view and manage your character's details.</p>
                     <form id="character-form">
-                        <label for="character-name">Character Name:</label>
-                        <input type="text" id="character-name" name="character-name" required>
-                        <label for="character-class">Character Class:</label>
-                        <input type="text" id="character-class" name="character-class" required>
-                        <label for="character-class">Character Race:</label>
-                        <input type="text" id="character-race" name="character-race" required>
+                        <div id="name">
+                            <label for="character-name">Character Name:</label>
+                            <input type="text" id="character-name" name="character-name" required>
+                        </div>
+                        <div id="class">
+                            <label for="character-class">Character Class:</label>
+                            <input type="text" id="character-class" name="character-class" required>
+                        </div>
+                        <div id="race">
+                            <label for="character-race">Character Race:</label>
+                            <input type="text" id="character-race" name="character-race" required>
+                        </div>
                     </form>
-                    <form>
-                        <label for="hp">HP</label><select id="hp-input" name="hp">
-                            <option value="number">5</option>
-                            <option value="number">10</option>
-                            <option value="number">15</option>
-                            <option value="number">20</option>
-                            <option value="number">25</option>
-                            <option value="number">25</option>
-                            <option value="number">30</option>
-                        </select>
-                    </form>
+                    <label for="hp" id="hp-inpnut">Max HP</label>
+                    <input type="number" class="number-input" value="1" min="0" max="30">
+                    <div class="count">
+                        <button type="button" class="count-btn" id="decrement">-</button>
+                        <span id="count">0</span>
+                        <button type="button" class="count-btn" id="increment">+</button>
+                    </div>
                     <div id="character-display"></div>
                     <!-- Character form for adding/editing character information -->
                     <!-- buttons -->

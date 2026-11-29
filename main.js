@@ -36,13 +36,4 @@ function getModifier(score) {
   return Math.floor((score - 10) / 2);
 }
 
-function generateCharacter() {
-  //  select an index from each array
-  const randomClass = classes[Math.floor(Math.random() * classes.length)];
-  const randomRace = race[Math.floor(Math.random() * races.length)];
-  const randomBackground =
-    background[Math.floor(Math.random() * backgrounds.length)];
-  const randomAlignment =
-    alignments[Math.floor(Math.random() * alignments.length)];
-  return [randomClass, randomRace, randomBackground, randomAlignment];
-}
+// Modifiers
