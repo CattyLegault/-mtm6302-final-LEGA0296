@@ -115,4 +115,19 @@ return {
   abilityModifiers,
 };
 
-console.log(generateCharacter());
+$saveButton.getLocalStorage = () => {
+  localStorage.setItem(
+    "character",
+    JSON.stringify({
+      selectedClass,
+      hitDie,
+      abilityModifiers,
+    }),
+  );
+};
+
+console.log({
+  selectedClass,
+  hitDie,
+  abilityModifiers,
+});

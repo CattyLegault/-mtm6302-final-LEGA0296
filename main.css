@@ -1,3 +1,5 @@
+/* Main CSS for character creation and display */
+
 #body {
   font-family: Arial, sans-serif;
   font-size: 16px;
@@ -151,6 +153,17 @@ label {
   grid-column: 1;
 }
 
+#character-display {
+  background-color: #cb9b32;
+  border-radius: 10px;
+  max-width: 100%;
+  margin: 5px;
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
 .count-btn {
   border: 1px solid;
   width: 20px;
@@ -195,6 +208,7 @@ label {
   margin-bottom: 1rem;
 }
 
+/* Save character button styling */
 #save-character-btn {
   background-color: #1e1a47;
   color: #fff;
@@ -240,6 +254,7 @@ label {
   background-color: #201785;
 }
 
+/* Responsive styling for main section */
 @media (max-width: 700px) {
   #main-section {
     display: grid;
