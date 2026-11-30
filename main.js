@@ -17,7 +17,7 @@ const classes = [
   { name: "Monk", hitDie: 10 },
   { name: "Sorcerer", hitDie: 10 },
   { name: "Warlock", hitDie: 12 },
-  { name: "Barbarian", hitdie: 12 },
+  { name: "Barbarian", hitDie: 12 },
 ];
 
 // add const to stats
@@ -32,8 +32,48 @@ $createButton.addEventListener("click", async () => {
 });
 
 // functions
+function rollDice(sides) {
+  return Math.floor(Math.random() * sides) + 1;
+}
+
 function getModifier(score) {
+  if (isNaN(score)) {
+    return 0;
+  }
   return Math.floor((score - 10) / 2);
+}
+
+function getStatModifier(stat) {
+  return modifiers[stat] || 0;
+}
+
+function getHitDie(characterClass) {
+  const cls = classes.find((c) => c.name === characterClass);
+  return cls ? cls.hitDie : 0;
+}
+function pickRandom(array) {
+  const index = Math.floor(Math.random() * array.length);
+  return array[index];
+}
+
+function rollStat() {
+  return Math.floor(Math.random() * 6) + 1;
+}
+
+function generateCharacter() {
+  const abilities = {
+    STR: rollStat(),
+    DEX: rollStat(),
+    CON: rollStat(),
+    INT: rollStat(),
+    WIS: rollStat(),
+    CHA: rollStat(),
+  };
+  stats.forEach((stat) => {
+    const input = document.getElementById(`${stat.toLowerCase()}-input`);
+    abilities[stat] = parseInt(input.value, 10) || 0;
+  });
+  return abilities;
 }
 
 let count = 0;
@@ -51,3 +91,28 @@ document.getElementById("decrement").addEventListener("click", () => {
   }
 });
 // Modifiers
+const modifiers = {};
+stats.forEach((stat) => {
+  const input = document.getElementById(`${stat.toLowerCase()}-input`);
+  input.addEventListener("input", () => {
+    modifiers[stat] = getModifier(parseInt(input.value, 10));
+  });
+});
+
+const abilityModifiers = {};
+stats.forEach((stat) => {
+  abilityModifiers[stat] = getModifier(
+    parseInt(document.getElementById(`${stat.toLowerCase()}-input`).value, 10),
+  );
+});
+
+const selectedClass = document.getElementById("character-class").value;
+const hitDie = getHitDie(selectedClass);
+
+return {
+  selectedClass,
+  hitDie,
+  abilityModifiers,
+};
+
+console.log(generateCharacter());
