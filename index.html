@@ -15,7 +15,7 @@
         <header>
             <h1 id="h1">Character Creation sheet</h1>
         </header>
-        <button class="reset-btn" type="reset-btn" onclick="reset">Reset sheet</button>
+        <button class="reset-btn" type="reset-btn" onclick="reset()">Reset sheet</button>
         <div id="layout">
             <aside id="main-section" class="main-section">
                 <section id="character-section" class="character-section">
@@ -29,14 +29,10 @@
                             <label for="character-class">Character Class:</label>
                             <input type="text" id="character-class" name="character-class" required>
                         </div>
-                        <div id="race">
-                            <label for="character-race">Character Race:</label>
-                            <input type="text" id="character-race" name="character-race" required>
-                        </div>
                     </form>
                     <div id="hp">
-                        <label for="hp" id="hp-inpnut">Max HP</label>
-                        <input type="number" class="number-input" value="1" min="0" max="30">
+                        <label for="hp" id="hp-input">Max HP</label>
+                        <input type="number" class="number-input" id="hp-input" value="1" min="0" max="30">
                     </div>
                 </section>
                 <section class="counter">
@@ -45,57 +41,62 @@
                     </div>
                     <div class="count-1">
                         <label for="strength" id="strength">Strength</label>
-                        <button type="button" class="count-btn" id="decrement">-</button>
-                        <span id="count">0</span>
-                        <button type="button" class="count-btn" id="increment">+</button>
+                        <button type="button" class="count-btn" id="decrement-strength">-</button>
+                        <span id="count-strength">0</span>
+                        <button type="button" class="count-btn" id="increment-strength">+</button>
                     </div>
                     <div class="count-2">
                         <label for="dexterity" id="dexterity">Dexterity</label>
-                        <button type="button" class="count-btn" id="decrement">-</button>
-                        <span id="count">0</span>
-                        <button type="button" class="count-btn" id="increment">+</button>
+                        <button type="button" class="count-btn" id="decrement-dexterity">-</button>
+                        <span id="count-dexterity">0</span>
+                        <button type="button" class="count-btn" id="increment-dexterity">+</button>
                     </div>
                     <div class="count-3">
                         <label for="constitution" id="constitution">Constitution</label>
-                        <button type="button" class="count-btn" id="decrement">-</button>
-                        <span id="count">0</span>
-                        <button type="button" class="count-btn" id="increment">+</button>
+                        <button type="button" class="count-btn" id="decrement-constitution">-</button>
+                        <span id="count-constitution">0</span>
+                        <button type="button" class="count-btn" id="increment-constitution">+</button>
                     </div>
                     <div class="count-4">
                         <label for="intelligence" id="intelligence">Intelligence</label>
-                        <button type="button" class="count-btn" id="decrement">-</button>
-                        <span id="count">0</span>
-                        <button type="button" class="count-btn" id="increment">+</button>
+                        <button type="button" class="count-btn" id="decrement-intelligence">-</button>
+                        <span id="count-intelligence">0</span>
+                        <button type="button" class="count-btn" id="increment-intelligence">+</button>
                     </div>
                     <div class="count-5">
                         <label for="wisdom" id="wisdom">Wisdom</label>
-                        <button type="button" class="count-btn" id="decrement">-</button>
-                        <span id="count">0</span>
-                        <button type="button" class="count-btn" id="increment">+</button>
+                        <button type="button" class="count-btn" id="decrement-wisdom">-</button>
+                        <span id="count-wisdom">0</span>
+                        <button type="button" class="count-btn" id="increment-wisdom">+</button>
                     </div>
                     <div class="count-6">
-                        <label for="wisdom" id="wisdom">Wisdom</label>
-                        <button type="button" class="count-btn" id="decrement">-</button>
-                        <span id="count">0</span>
-                        <button type="button" class="count-btn" id="increment">+</button>
+                        <label for="charisma" id="charisma">Charisma</label>
+                        <button type="button" class="count-btn" id="decrement-charisma">-</button>
+                        <span id="count-charisma">0</span>
+                        <button type="button" class="count-btn" id="increment-charisma">+</button>
                     </div>
                 </section>
-                <section id="character-section">
+                <section id="character-container">
                     <div id="character-display">
-                        <img src="images/mystery.png" alt="question mark">
-                    </div>
-                    <div id="dice-roller">
-                        <button id="roll-dice-btn">Roll Dice</button>
-                        <span id="dice-result">0</span>
-                    </div>
-                </section>
-                <!-- Character form for adding/editing character information -->
-                <!-- buttons to save character -->
-                <button id="create-character-btn">Create Character</button>
-                <button id="save-character-btn">Save Character</button>
-                </section>
-            </aside>
-        </div>
+                        <img src="images/mystery.png" alt="mystery character">
+                        <div id="overall-stats">
+                            <h2>Your Character</h2>
+                            <label for="stats">Overall HP</label>
+                            <span id="stats">0</span>
+                            <label for="stats">Core Stats</label>
+                            <span id="stats">0</span>
+                        </div>
+                    </div> <!-- End of overall-stats -->
+        </div> <!-- End of character-display -->
+        </section>
+        <!-- Character form for adding/editing character information -->
+        <!-- buttons to save character -->
+        <button aria-label="Create Character" id="create-character-btn">Create Character</button>
+        <button aria-label="Save Character" id="save-character-btn">Save Character</button>
+        </section> <!-- End of character-container -->
+        </aside>
+    </div>
+    </div>
 </body>
 
 <script src="main.js"></script>

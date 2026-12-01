@@ -1,6 +1,6 @@
 /* Main CSS for character creation and display */
 
-#body {
+body {
   font-family: Arial, sans-serif;
   font-size: 16px;
   font-weight: normal;
@@ -17,7 +17,7 @@
   grid-template-columns: 1fr 3fr;
 }
 
-/* #character-section {
+/* #character-container {
   display: grid;
 } */
 
@@ -57,14 +57,6 @@ form {
 }
 
 #class {
-  padding: 1rem;
-  border-radius: 10px;
-  background-color: #5b8bb6;
-  filter: drop-shadow(0 0 5px #090818);
-  margin: 10px;
-}
-
-#race {
   padding: 1rem;
   border-radius: 10px;
   background-color: #5b8bb6;
@@ -179,32 +171,6 @@ label {
   margin: 0 auto;
 }
 
-#dice-roller {
-  background-color: #834913;
-  filter: drop-shadow(0 0 5px #090818);
-  border-radius: 10px;
-  padding: 10px;
-  margin: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#dice-roller button {
-  background-color: #1e1a47;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  margin: 0 5px;
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-#dice-roller button:hover {
-  background-color: #201785;
-}
-
 /* Count button styling */
 .count-btn {
   border: 1px solid;
@@ -215,7 +181,8 @@ label {
 }
 
 .count-btn:hover {
-  background-color: #c92f32;
+  background-color: #080808;
+  color: #fff;
 }
 
 #count {
@@ -242,12 +209,14 @@ label {
   cursor: pointer;
 }
 
-#character-display {
+#character-container {
   max-width: 100%;
   height: 100%;
   width: 100%;
-  display: block;
-  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 2;
+  margin: 1rem;
 }
 
 /* Save character button styling */

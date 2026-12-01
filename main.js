@@ -27,9 +27,8 @@ const stats = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
 $createButton.addEventListener("click", async () => {
   const characterName = document.getElementById("character-name").value;
   const characterClass = document.getElementById("character-class").value;
-  const characterRace = document.getElementById("character-race").value;
   const hp = $hpInput.value;
-  if (!characterName || !characterClass || !characterRace || !hp) {
+  if (!characterName || !characterClass || !hp) {
     alert("Please fill in all character details.");
     return;
   }
@@ -40,7 +39,8 @@ $createButton.addEventListener("click", async () => {
 
 $saveButton.addEventListener("click", () => {
   const character = {
-    selectedClass,
+    characterName,
+    characterClass: selectedClass,
     hitDie,
     abilityModifiers,
   };
