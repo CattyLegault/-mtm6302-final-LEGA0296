@@ -6,9 +6,9 @@ const $characterImage = document.getElementById("character-display");
 
 // add arrays for the classes
 const classes = [
-  { name: "Warrior", hitDie: 10 },
-  { name: "Wizard", hitDie: 6 },
-  { name: "Rogue", hitDie: 8 },
+  { name: "Warrior", hitDie: 12 },
+  { name: "Wizard", hitDie: 10 },
+  { name: "Rogue", hitDie: 10 },
   { name: "Cleric", hitDie: 8 },
   { name: "Paladin", hitDie: 6 },
   { name: "Ranger", hitDie: 8 },
@@ -16,8 +16,8 @@ const classes = [
   { name: "Druid", hitDie: 6 },
   { name: "Monk", hitDie: 10 },
   { name: "Sorcerer", hitDie: 10 },
-  { name: "Warlock", hitDie: 12 },
-  { name: "Barbarian", hitDie: 12 },
+  { name: "Warlock", hitDie: 14 },
+  { name: "Barbarian", hitDie: 16 },
 ];
 
 // add const to stats
@@ -45,11 +45,24 @@ function rollDice(sides) {
   return Math.floor(Math.random() * sides) + 1;
 }
 
+function getAbilityModifiers() {
+  const abilityModifiers = {};
+  stats.forEach((stat) => {
+    abilityModifiers[stat] = getModifier(
+      parseInt(
+        document.getElementById(`${stat.toLowerCase()}-input`).value,
+        20,
+      ),
+    );
+  });
+  return abilityModifiers;
+}
+
 function getModifier(score) {
   if (isNaN(score)) {
     return 0;
   }
-  return Math.floor((score - 10) / 2);
+  return Math.floor((score - 20) / 2);
 }
 
 function getStatModifier(stat) {
@@ -86,7 +99,7 @@ function generateCharacter() {
 }
 
 let count = 0;
-const countDisplay = document.getElementById("count");
+const countDisplay = document.getElementById("counter");
 
 document.getElementById("increment").addEventListener("click", () => {
   count++;
