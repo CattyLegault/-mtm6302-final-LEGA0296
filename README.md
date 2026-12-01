@@ -27,3 +27,9 @@ Afterwards, the radio button is deselected. Information the app needs and rememb
 <!-- Figma -->
 
 ## https://www.figma.com/design/qUDZ82xF56FtlGUPDFShYT/Interactive-DnD-stats?node-id=0-1&p=f&t=RkDlogq3B20OcvFM-0
+
+<!-- image source -->
+
+##https://arcaneeye.com/
+
+<!-- please note the image source where I grabbed the images from is for this project only. This does not reflect how I personally handle photos from a source. I tried using ChatGPT but it would not let me download the photos(odd but okay) and pexels didn't have any good sources to use-->
