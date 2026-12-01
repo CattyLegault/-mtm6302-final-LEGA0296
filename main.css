@@ -47,7 +47,8 @@ label {
 form {
   border-radius: 20px;
 }
-
+/* Character name section styling */
+/* Character level section styling */
 #name {
   padding: 1rem;
   border-radius: 10px;
@@ -56,7 +57,7 @@ form {
   filter: drop-shadow(0 0 5px #090818);
 }
 
-#class {
+#level {
   padding: 1rem;
   border-radius: 10px;
   background-color: #5b8bb6;
@@ -71,6 +72,8 @@ form {
   filter: drop-shadow(0 0 5px #090818);
   margin: 10px;
 }
+
+/* HP section styling */
 
 label {
   font-size: x-large;
@@ -159,14 +162,24 @@ label {
 /* Character display section styling */
 
 #character-display {
-  background-color: #cb9b32;
+  background-color: rgba(255, 171, 2, 0.5);
   filter: drop-shadow(0 0 5px hwb(48 5% 71%));
   border-radius: 10px;
-  margin: 10px;
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-column: 1;
+  margin: 15px;
+  padding: 15px;
 }
+
+#character-display img {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  object-fit: cover;
+  opacity: 100%;
+  border-radius: 10px;
+}
+
+/* Overall stats section styling */
 
 #overall-stats {
   border-radius: 10px;
@@ -181,6 +194,7 @@ label {
   font-weight: 600;
 }
 
+/* Dice section styling */
 .roll-btn {
   background-color: #1e1a47;
   color: #fff;
@@ -196,6 +210,7 @@ label {
   background-color: #201785;
 }
 
+/* Character image styling */
 #character-display img {
   width: 100%;
   display: flex;
@@ -221,6 +236,7 @@ label {
   color: #fff;
 }
 
+/* Character form styling */
 #character-form {
   display: grid;
   gap: 1rem;
@@ -246,7 +262,7 @@ label {
   width: 100%;
   display: flex;
   flex-direction: column;
-  flex: 2;
+  flex: 1;
   margin: 1rem;
 }
 

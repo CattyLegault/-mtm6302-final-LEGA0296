@@ -26,13 +26,13 @@
                                 <label for="character-name">Character Name:</label>
                                 <input type="text" id="character-name" name="character-name" required>
                             </div>
-                            <div id="class">
-                                <label for="character-class">Character Class:</label>
-                                <input type="text" id="character-class" name="character-class" required>
+                            <div id="level">
+                                <label for="character-level">Character Level</label>
+                                <input type="number" id="character-level" name="character-level" required>
                             </div>
                         </form>
                         <div id="hp">
-                            <label for="hp" id="hp-input">Max HP</label>
+                            <label for="hp" id="hp-label">Max HP</label>
                             <input type="number" class="number-input" id="hp-input" value="1" min="0" max="30">
                         </div>
                         <div class="counter">
@@ -75,14 +75,15 @@
                                 <span id="count-stat">0</span>
                                 <button type="button" class="count-btn" id="increment-charisma">+</button>
                             </div>
-                            <!-- Character form for adding/editing character information -->
-                            <!-- buttons to save character -->
-                            <div>
-                                <button aria-label="Create Character" id="create-character-btn">Create
-                                    Character</button>
-                                <button aria-label="Save Character" id="save-character-btn">Save Character</button>
-                            </div> <!-- End of the new div -->
+                        </div> <!-- End of individual stat counters -->
                     </section>
+                    <!-- Character form for adding/editing character information -->
+                    <!-- buttons to save character -->
+                    <div>
+                        <button aria-label="Create Character" id="create-character-btn">Create
+                            Character</button>
+                        <button aria-label="Save Character" id="save-character-btn">Save Character</button>
+                    </div> <!-- End of the new div -->
                 </div> <!-- End of the new div -->
                 <div>
                     <section id="character-container">
@@ -106,7 +107,7 @@
             </aside>
         </div>
     </div>
-    <!-- <script src="main.js"></script> -->
+    <script src="main.js"></script>
 </body>
 
 </html>
