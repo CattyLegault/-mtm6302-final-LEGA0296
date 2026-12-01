@@ -160,15 +160,49 @@ label {
   grid-column: 1;
 }
 
+/* Character display section styling */
+
 #character-display {
   background-color: #cb9b32;
   filter: drop-shadow(0 0 5px hwb(48 5% 71%));
   border-radius: 10px;
   margin: 10px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   grid-column: 2;
-  margin-bottom: 1rem;
+}
+
+#character-display img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+#dice-roller {
+  background-color: #834913;
+  filter: drop-shadow(0 0 5px #090818);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#dice-roller button {
+  background-color: #1e1a47;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  margin: 0 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#dice-roller button:hover {
+  background-color: #201785;
 }
 
 /* Count button styling */

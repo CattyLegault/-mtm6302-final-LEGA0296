@@ -29,6 +29,13 @@ $createButton.addEventListener("click", async () => {
   const characterClass = document.getElementById("character-class").value;
   const characterRace = document.getElementById("character-race").value;
   const hp = $hpInput.value;
+  if (!characterName || !characterClass || !characterRace || !hp) {
+    alert("Please fill in all character details.");
+    return;
+  }
+  const selectedClass = characterClass;
+  const hitDie = getHitDie(characterClass);
+  const abilityModifiers = getAbilityModifiers();
 });
 
 $saveButton.addEventListener("click", () => {
