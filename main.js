@@ -98,6 +98,30 @@ function generateCharacter() {
   return abilities;
 }
 
+// request animation frame for dice roller (if needed)
+
+const rollDiceButton = document.getElementById("roll-dice-btn");
+const diceResult = document.getElementById("dice-result");
+
+rollDiceButton.addEventListener("click", () => {
+  const result = rollDice(20);
+  diceResult.textContent = result;
+});
+
+async function rollDiceAnimation() {
+  const result = rollDice(20);
+  diceResult.textContent = result;
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  await rollDiceAnimation();
+
+  if (result === 20) {
+    // Stop the animation if a natural 20 is rolled
+    return;
+  }
+}
+
+// let dice roller functionality
+
 let count = 0;
 const countDisplay = document.getElementById("counter");
 
