@@ -31,6 +31,15 @@ $createButton.addEventListener("click", async () => {
   const hp = $hpInput.value;
 });
 
+$saveButton.addEventListener("click", () => {
+  const character = {
+    selectedClass,
+    hitDie,
+    abilityModifiers,
+  };
+  localStorage.setItem("character", JSON.stringify(character));
+});
+
 // functions
 function rollDice(sides) {
   return Math.floor(Math.random() * sides) + 1;
@@ -114,20 +123,3 @@ return {
   hitDie,
   abilityModifiers,
 };
-
-$saveButton.getLocalStorage = () => {
-  localStorage.setItem(
-    "character",
-    JSON.stringify({
-      selectedClass,
-      hitDie,
-      abilityModifiers,
-    }),
-  );
-};
-
-console.log({
-  selectedClass,
-  hitDie,
-  abilityModifiers,
-});
