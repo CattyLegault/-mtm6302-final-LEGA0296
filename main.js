@@ -98,6 +98,21 @@ function generateCharacter() {
     WIS: rollStat(),
     CHA: rollStat(),
   };
+  if (
+    abilities.STR +
+      abilities.DEX +
+      abilities.CON +
+      abilities.INT +
+      abilities.WIS +
+      abilities.CHA >
+    0
+  ) {
+    // Do something if at least one ability has a value
+    console.log("At least one ability has a value.");
+    alert("At least one ability has a value.");
+    return;
+  }
+
   stats.forEach((stat) => {
     const input = document.getElementById(`${stat.toLowerCase()}-input`);
     abilities[stat] = parseInt(input.value, 10) || 0;
