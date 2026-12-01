@@ -35,6 +35,8 @@ function getStatInput(stat) {
   return document.getElementById(`${stat.toLowerCase()}-input`).value;
 }
 
+import { DiceRoller } from "@dice-roller/rpg-dice-roller";
+
 // // create event listener
 // $createButton.addEventListener("click", async () => {
 //   const characterName = document.getElementById("character-name").value;

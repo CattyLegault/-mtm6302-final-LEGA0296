@@ -99,37 +99,37 @@ label {
 }
 
 .count-1 {
-  font-weight: 300;
+  font-weight: 100;
   font-size: x-large;
   margin: 10px;
 }
 
 .count-2 {
-  font-weight: 300;
+  font-weight: 100;
   font-size: x-large;
   margin: 10px;
 }
 
 .count-3 {
-  font-weight: 300;
+  font-weight: 100;
   font-size: x-large;
   margin: 10px;
 }
 
 .count-4 {
-  font-weight: 300;
+  font-weight: 100;
   font-size: x-large;
   margin: 10px;
 }
 
 .count-5 {
-  font-weight: 300;
+  font-weight: 100;
   font-size: x-large;
   margin: 10px;
 }
 
 .count-6 {
-  font-weight: 300;
+  font-weight: 100;
   font-size: x-large;
   margin: 10px;
 }
@@ -298,6 +298,8 @@ label {
   background-color: #201785;
 }
 
+/* Create character button styling */
+
 #save-character-btn:hover {
   background-color: #201785;
 }
@@ -312,6 +314,8 @@ label {
   font-size: 16px;
   cursor: pointer;
 }
+
+/* Create character button hover styling */
 
 #create-character-btn:hover {
   background-color: #201785;
