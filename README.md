@@ -32,4 +32,4 @@ Afterwards, the radio button is deselected. Information the app needs and rememb
 
 ##https://arcaneeye.com/
 
-<!-- please note the image source where I grabbed the images from is for this project only. This does not reflect how I personally handle photos from a source. I tried using ChatGPT but it would not let me download the photos(odd but okay) and pexels didn't have any good sources to use-->
+<!-- PLEASE NOTE******* (I cannot stress this enough) the image source where I grabbed the images from is for this project only. This does not reflect how I personally handle photos from a source. I tried using ChatGPT but it would not let me download the photos(odd but okay) and pexels didn't have any good sources to use-->
