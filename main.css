@@ -40,7 +40,7 @@ body {
 
 label {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   margin: 22px 0 7px;
 }
 
@@ -98,52 +98,10 @@ label {
   font-weight: 600;
 }
 
-.count-1 {
-  font-weight: 100;
-  font-size: x-large;
-  margin: 10px;
-}
-
-.count-2 {
-  font-weight: 100;
-  font-size: x-large;
-  margin: 10px;
-}
-
-.count-3 {
-  font-weight: 100;
-  font-size: x-large;
-  margin: 10px;
-}
-
-.count-4 {
-  font-weight: 100;
-  font-size: x-large;
-  margin: 10px;
-}
-
-.count-5 {
-  font-weight: 100;
-  font-size: x-large;
-  margin: 10px;
-}
-
-.count-6 {
-  font-weight: 100;
-  font-size: x-large;
-  margin: 10px;
-}
-
-.number-input::-webkit-inner-spin-button,
-.number-input::-webkit-outer-spin-button {
-  opacity: 1;
-}
-
 .count {
   display: inline-flex;
   align-items: center;
   border: 1px solid #fff;
-  overflow: hidden;
 }
 
 /* Counter section styling */
@@ -155,8 +113,7 @@ label {
   padding: 5px;
   margin: 10px;
   display: grid;
-  grid-template-columns: 1fr;
-  grid-column: 1;
+  grid-template-columns: repeat(2, 1fr);
 }
 
 /* Character display section styling */
@@ -181,17 +138,15 @@ label {
 
 /* Overall stats section styling */
 
-#overall-stats {
-  border-radius: 10px;
-  margin: 10px;
-  padding: 10px;
+#core-stats {
   display: grid;
-  grid-template-columns: 0.75fr;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
 
-#overall-stats h2 {
-  font-size: xx-large;
-  font-weight: 600;
+#stats-label {
+  font-size: x-large;
+  font-weight: bold;
 }
 
 /* Dice section styling */
@@ -319,6 +274,20 @@ label {
 
 #create-character-btn:hover {
   background-color: #201785;
+}
+
+#h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+#stats-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  flex-direction: row-reverse;
+  gap: 1rem;
+  margin: 1rem;
 }
 
 /* Responsive styling for main section */

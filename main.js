@@ -11,6 +11,7 @@ const $constitutionInput = document.getElementById("con-input");
 const $intelligenceInput = document.getElementById("int-input");
 const $wisdomInput = document.getElementById("wis-input");
 const $charismaInput = document.getElementById("cha-input");
+const $levelInput = document.getElementById("level");
 
 // add arrays for the classes
 const classes = [
@@ -28,171 +29,46 @@ const classes = [
   { name: "Barbarian", hitDie: 16 },
 ];
 
+const generateHitPoints = (characterClass) => {
+  const hitDie = getHitDie(characterClass);
+  return hitDie ? Math.floor(Math.random() * hitDie) + 1 : 0;
+};
+
 // add const to stats
 const stats = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
-
-function getStatInput(stat) {
-  return document.getElementById(`${stat.toLowerCase()}-input`).value;
+function getStatValue(stat) {
+  const value = parseInt(getStatInput(stat), 10) || 0;
+  if (isNaN(value)) {
+    return 0;
+  }
+  return value;
 }
 
-import { DiceRoller } from "@dice-roller/rpg-dice-roller";
+function getStatInput(stat) {
+  return document.getElementById(`${stat.toLowerCase()}-input`).value || 0;
+}
 
-// // create event listener
-// $createButton.addEventListener("click", async () => {
-//   const characterName = document.getElementById("character-name").value;
-//   const characterClass = document.getElementById("character-class").value;
-//   const hp = $hpInput.value;
-//   if (!characterName || !characterClass || !hp) {
-//     alert("Please fill in all character details.");
-//     return;
-//   }
-//   const selectedClass = characterClass;
-//   const hitDie = getHitDie(characterClass);
-//   const abilityModifiers = getAbilityModifiers();
-// });
+function getHitDie(characterClass) {
+  const cls = classes.find((c) => c.name === characterClass);
+  if (!cls) {
+    console.error(`Class ${characterClass} not found`);
+    return 0;
+  }
+  return cls.hitDie;
+}
 
-// $saveButton.addEventListener("click", () => {
-//   const character = {
-//     characterName,
-//     characterClass: selectedClass,
-//     hitDie,
-//     abilityModifiers,
-//   };
-//   localStorage.setItem("character", JSON.stringify(character));
-// });
+function getAbilityModifier(statValue) {
+  return Math.floor((statValue - 10) / 2);
+}
 
-// // functions
-// function rollDice(sides) {
-//   return Math.floor(Math.random() * sides) + 1;
-// }
+const getStatModifier = (stat) =>
+  getAbilityModifier(parseInt(getStatInput(stat), 10));
+const calculateModifier = (stat) => {
+  const value = parseInt(getStatInput(stat), 10);
+  return getAbilityModifier(value);
+};
 
-// function getAbilityModifiers() {
-//   const abilityModifiers = {};
-//   stats.forEach((stat) => {
-//     abilityModifiers[stat] = getModifier(
-//       parseInt(
-//         document.getElementById(`${stat.toLowerCase()}-input`).value,
-//         20,
-//       ),
-//     );
-//   });
-//   return abilityModifiers;
-// }
-
-// function getModifier(score) {
-//   if (isNaN(score)) {
-//     return 0;
-//   }
-//   return Math.floor((score - 20) / 2);
-// }
-
-// function getStatModifier(stat) {
-//   return modifiers[stat] || 0;
-// }
-
-// function getHitDie(characterClass) {
-//   const cls = classes.find((c) => c.name === characterClass);
-//   return cls ? cls.hitDie : 0;
-// }
-// function pickRandom(array) {
-//   const index = Math.floor(Math.random() * array.length);
-//   return array[index];
-// }
-
-// function rollStat() {
-//   return Math.floor(Math.random() * 6) + 1;
-// }
-
-// function generateCharacter() {
-//   const abilities = {
-//     STR: rollStat(),
-//     DEX: rollStat(),
-//     CON: rollStat(),
-//     INT: rollStat(),
-//     WIS: rollStat(),
-//     CHA: rollStat(),
-//   };
-//   if (
-//     abilities.STR +
-//       abilities.DEX +
-//       abilities.CON +
-//       abilities.INT +
-//       abilities.WIS +
-//       abilities.CHA >
-//     0
-//   ) {
-//     // Do something if at least one ability has a value
-//     console.log("At least one ability has a value.");
-//     alert("At least one ability has a value.");
-//     return;
-//   }
-
-//   stats.forEach((stat) => {
-//     const input = document.getElementById(`${stat.toLowerCase()}-input`);
-//     abilities[stat] = parseInt(input.value, 10) || 0;
-//   });
-//   return abilities;
-// }
-
-// // request animation frame for dice roller (if needed)
-
-// const rollDiceButton = document.getElementById("roll-dice-btn");
-// const diceResult = document.getElementById("dice-result");
-
-// rollDiceButton.addEventListener("click", () => {
-//   const result = rollDice(20);
-//   diceResult.textContent = result;
-// });
-
-// async function rollDiceAnimation() {
-//   const result = rollDice(20);
-//   diceResult.textContent = result;
-//   await new Promise((resolve) => requestAnimationFrame(resolve));
-//   await rollDiceAnimation();
-
-//   if (result === 20) {
-//     // Stop the animation if a natural 20 is rolled
-//     return;
-//   }
-// }
-
-// // let dice roller functionality
-
-// let count = 0;
-// const countDisplay = document.getElementById("counter");
-
-// document.getElementById("increment").addEventListener("click", () => {
-//   count++;
-//   countDisplay.textContent = count;
-// });
-
-// document.getElementById("decrement").addEventListener("click", () => {
-//   if (count > 0) {
-//     count--;
-//     countDisplay.textContent = count;
-//   }
-// });
-// // Modifiers
-// const modifiers = {};
-// stats.forEach((stat) => {
-//   const input = document.getElementById(`${stat.toLowerCase()}-input`);
-//   input.addEventListener("input", () => {
-//     modifiers[stat] = getModifier(parseInt(input.value, 10));
-//   });
-// });
-
-// const abilityModifiers = {};
-// stats.forEach((stat) => {
-//   abilityModifiers[stat] = getModifier(
-//     parseInt(document.getElementById(`${stat.toLowerCase()}-input`).value, 10),
-//   );
-// });
-
-// const selectedClass = document.getElementById("character-class").value;
-// const hitDie = getHitDie(selectedClass);
-
-// return {
-//   selectedClass,
-//   hitDie,
-//   abilityModifiers,
-// };
+getLocalStorageCharacter = () => {
+  const character = localStorage.getItem("character");
+  return character ? JSON.parse(character) : null;
+};

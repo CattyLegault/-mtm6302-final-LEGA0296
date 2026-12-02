@@ -27,55 +27,57 @@
                                 <input type="text" id="character-name" name="character-name" required>
                             </div>
                             <div id="level">
-                                <label for="character-level">Character Level</label>
-                                <input type="number" id="character-level" name="character-level" required>
+                                <label for="level">Character Level</label>
+                                <input type="number" id="level" name="level" required>
                             </div>
                         </form>
                         <div id="hp">
-                            <label for="hp" id="hp-label">Max HP</label>
-                            <input type="number" class="number-input" id="hp-input" value="1" min="0" max="30">
+                            <label for="your-hp" id="hp-label">Max HP</label>
+                            <input type="number" id="your-hp" name="your-hp" required>
                         </div>
                         <div class="counter">
-                            <div id="h2">
-                                <h2>Character Stats</h2>
-                            </div>
-                            <div class="count-1">
-                                <label for="strength" id="strength">Strength</label>
-                                <button type="button" class="count-btn" id="decrement-strength">-</button>
-                                <span id="count-strength">0</span>
-                                <button type="button" class="count-btn" id="increment-strength">+</button>
-                            </div>
-                            <div class="count-2">
-                                <label for="dexterity" id="dexterity">Dexterity</label>
-                                <button type="button" class="count-btn" id="decrement-dexterity">-</button>
-                                <span id="count-dexterity">0</span>
-                                <button type="button" class="count-btn" id="increment-dexterity">+</button>
-                            </div>
-                            <div class="count-3">
-                                <label for="constitution" id="constitution">Constitution</label>
-                                <button type="button" class="count-btn" id="decrement-constitution">-</button>
-                                <span id="count-constitution">0</span>
-                                <button type="button" class="count-btn" id="increment-constitution">+</button>
-                            </div>
-                            <div class="count-4">
-                                <label for="intelligence" id="intelligence">Intelligence</label>
-                                <button type="button" class="count-btn" id="decrement-intelligence">-</button>
-                                <span id="count-intelligence">0</span>
-                                <button type="button" class="count-btn" id="increment-intelligence">+</button>
-                            </div>
-                            <div class="count-5">
-                                <label for="wisdom" id="wisdom">Wisdom</label>
-                                <button type="button" class="count-btn" id="decrement-wisdom">-</button>
-                                <span id="count-wisdom">0</span>
-                                <button type="button" class="count-btn" id="increment-wisdom">+</button>
-                            </div>
-                            <div class="count-6">
-                                <label for="charisma" id="charisma">Charisma</label>
-                                <button type="button" class="count-btn" id="decrement-charisma">-</button>
-                                <span id="count-charisma">0</span>
-                                <button type="button" class="count-btn" id="increment-charisma">+</button>
-                            </div>
+                            <h2 id="h2">Character Stats</h2>
+                            <br>
+                            <form id="stats-form">
+                                <div class="count-1">
+                                    <label for="strength" id="strength">Strength</label>
+                                    <button type="button" class="count-btn" id="decrement-strength">-</button>
+                                    <span id="count-strength">0</span>
+                                    <button type="button" class="count-btn" id="increment-strength">+</button>
+                                </div>
+                                <div class="count-2">
+                                    <label for="dexterity" id="dexterity">Dexterity</label>
+                                    <button type="button" class="count-btn" id="decrement-dexterity">-</button>
+                                    <span id="count-dexterity">0</span>
+                                    <button type="button" class="count-btn" id="increment-dexterity">+</button>
+                                </div>
+                                <div class="count-3">
+                                    <label for="constitution" id="constitution">Constitution</label>
+                                    <button type="button" class="count-btn" id="decrement-constitution">-</button>
+                                    <span id="count-constitution">0</span>
+                                    <button type="button" class="count-btn" id="increment-constitution">+</button>
+                                </div>
+                                <div class="count-4">
+                                    <label for="intelligence" id="intelligence">Intelligence</label>
+                                    <button type="button" class="count-btn" id="decrement-intelligence">-</button>
+                                    <span id="count-intelligence">0</span>
+                                    <button type="button" class="count-btn" id="increment-intelligence">+</button>
+                                </div>
+                                <div class="count-5">
+                                    <label for="wisdom" id="wisdom">Wisdom</label>
+                                    <button type="button" class="count-btn" id="decrement-wisdom">-</button>
+                                    <span id="count-wisdom">0</span>
+                                    <button type="button" class="count-btn" id="increment-wisdom">+</button>
+                                </div>
+                                <div class="count-6">
+                                    <label for="charisma" id="charisma">Charisma</label>
+                                    <button type="button" class="count-btn" id="decrement-charisma">-</button>
+                                    <span id="count-charisma">0</span>
+                                    <button type="button" class="count-btn" id="increment-charisma">+</button>
+                                </div>
+                            </form>
                             <!-- End of individual stat counters -->
+                        </div> <!-- End of the counter section -->
                     </section>
                     <!-- Character form for adding/editing character information -->
                     <!-- buttons to save character -->
@@ -88,21 +90,32 @@
                 <div>
                     <section id="character-container">
                         <div id="character-display">
+                            <h2>Your Character</h2>
                             <img src="images/placeholder.jpg" alt="placeholder image of character until created">
                             <div id="overall-stats">
-                                <h2>Your Character</h2>
-                                <label for="stats">Overall HP</label>
+                                <label id="stats-label" for="stats">Overall HP</label>
                                 <span id="stats">0</span>
-                                <label for="stats">Core Stats</label>
-                                <span id="stats">0</span>
+                                <div id="core-stats">
+                                    <div class="group-1">
+                                        <label for="strength" id="strength">Strength</label>
+                                        <span id="strength-stat">0</span>
+                                        <label for="dexterity" id="dexterity">Dexterity</label>
+                                        <span id="dexterity-stat">0</span>
+                                        <label for="constitution" id="constitution">Constitution</label>
+                                        <span id="constitution-stat">0</span>
+                                    </div>
+                                    <div class="group-2">
+                                        <label for="intelligence" id="intelligence">Intelligence</label>
+                                        <span id="intelligence-stat">0</span>
+                                        <label for="wisdom" id="wisdom">Wisdom</label>
+                                        <span id="wisdom-stat">0</span>
+                                        <label for="charisma" id="charisma">Charisma</label>
+                                        <span id="charisma-stat">0</span>
+                                    </div> <!-- End of group-2 -->
+                                </div> <!-- End of core-stats -->
                             </div>
-                        </div> <!-- End of overall-stats -->
+                        </div> <!-- End of character-display -->
                     </section>
-                    <section id="dice">
-                        <label for="roll-dice">Roll Dice</label>
-                        <span id="die-1"><i></i></span>
-                        <input type="radio" class="roll-btn" id="roll-dice" value="Roll Dice">
-                    </section> <!-- End of dice section -->
                 </div> <!-- End of the new div -->
             </aside>
         </div>
