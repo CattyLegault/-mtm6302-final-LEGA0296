@@ -32,11 +32,12 @@
                             </div>
                             <div id="level">
                                 <label for="character-level">Character Level</label>
-                                <input type="number" id="character-level" name="character-level" required>
+                                <input type="number" id="character-level" name="character-level" min="1" max="20"
+                                    required>
                             </div>
                             <div id="hp">
                                 <label for="your-hp" id="hp-label">Max HP</label>
-                                <input type="number" id="your-hp" name="your-hp" required>
+                                <input type="number" id="your-hp" name="your-hp" min="1" required>
                             </div>
                         </form>
                         <div class="counter">
@@ -44,37 +45,37 @@
                             <br>
                             <form id="stats-form">
                                 <div class="count-1">
-                                    <label for="str-input" id="strength">Strength</label>
+                                    <span id="strength-label">Strength</span>
                                     <button type="button" class="count-btn" id="decrement-strength">-</button>
                                     <span id="count-strength">0</span>
                                     <button type="button" class="count-btn" id="increment-strength">+</button>
                                 </div>
                                 <div class="count-2">
-                                    <label for="dex-input" id="dexterity">Dexterity</label>
+                                    <span id="dexterity-label">Dexterity</span>
                                     <button type="button" class="count-btn" id="decrement-dexterity">-</button>
                                     <span id="count-dexterity">0</span>
                                     <button type="button" class="count-btn" id="increment-dexterity">+</button>
                                 </div>
                                 <div class="count-3">
-                                    <label for="con-input" id="constitution">Constitution</label>
+                                    <span id="constitution-label">Constitution</span>
                                     <button type="button" class="count-btn" id="decrement-constitution">-</button>
                                     <span id="count-constitution">0</span>
                                     <button type="button" class="count-btn" id="increment-constitution">+</button>
                                 </div>
                                 <div class="count-4">
-                                    <label for="int-input" id="intelligence">Intelligence</label>
+                                    <span id="intelligence-label">Intelligence</span>
                                     <button type="button" class="count-btn" id="decrement-intelligence">-</button>
                                     <span id="count-intelligence">0</span>
                                     <button type="button" class="count-btn" id="increment-intelligence">+</button>
                                 </div>
                                 <div class="count-5">
-                                    <label for="wis-input" id="wisdom">Wisdom</label>
+                                    <span id="wisdom-label">Wisdom</span>
                                     <button type="button" class="count-btn" id="decrement-wisdom">-</button>
                                     <span id="count-wisdom">0</span>
                                     <button type="button" class="count-btn" id="increment-wisdom">+</button>
                                 </div>
                                 <div class="count-6">
-                                    <label for="cha-input" id="charisma">Charisma</label>
+                                    <span id="charisma-label">Charisma</span>
                                     <button type="button" class="count-btn" id="decrement-charisma">-</button>
                                     <span id="count-charisma">0</span>
                                     <button type="button" class="count-btn" id="increment-charisma">+</button>

@@ -44,6 +44,14 @@ form {
   filter: drop-shadow(0 0 5px #090818);
 }
 
+#class {
+  padding: 1rem;
+  border-radius: 10px;
+  background-color: #5b8bb6;
+  margin: 10px;
+  filter: drop-shadow(0 0 5px #090818);
+}
+
 #level {
   padding: 1rem;
   border-radius: 10px;
