@@ -57,6 +57,20 @@ function getHitDie(characterClass) {
   return cls.hitDie;
 }
 
+function generateCharacter() {
+  const characterClass = $characterClassInput.value;
+  const hitPoints = generateHitPoints(characterClass);
+  return {
+    name: $characterNameInput.value,
+    level: parseInt($levelInput.value, 10) || 1,
+    hitPoints,
+    stats: stats.reduce((acc, stat) => {
+      acc[stat] = getStatValue(stat);
+      return acc;
+    }, {}),
+  };
+}
+
 function getAbilityModifier(statValue) {
   return Math.floor((statValue - 10) / 2);
 }

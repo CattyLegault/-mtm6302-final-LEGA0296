@@ -30,11 +30,11 @@
                                 <label for="level">Character Level</label>
                                 <input type="number" id="level" name="level" required>
                             </div>
+                            <div id="hp">
+                                <label for="your-hp" id="hp-label">Max HP</label>
+                                <input type="number" id="your-hp" name="your-hp" required>
+                            </div>
                         </form>
-                        <div id="hp">
-                            <label for="your-hp" id="hp-label">Max HP</label>
-                            <input type="number" id="your-hp" name="your-hp" required>
-                        </div>
                         <div class="counter">
                             <h2 id="h2">Character Stats</h2>
                             <br>
@@ -93,8 +93,10 @@
                             <h2>Your Character</h2>
                             <img src="images/placeholder.jpg" alt="placeholder image of character until created">
                             <div id="overall-stats">
-                                <label id="stats-label" for="stats">Overall HP</label>
-                                <span id="stats">0</span>
+                                <div id="overall-hp">
+                                    <label id="stats-label" for="stats">Overall HP</label>
+                                    <span id="stats">0</span>
+                                </div> <!-- End of overall-hp -->
                                 <div id="core-stats">
                                     <div class="group-1">
                                         <label for="strength" id="strength">Strength</label>
