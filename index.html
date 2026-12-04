@@ -23,12 +23,26 @@
                         <p>This is where you can view and manage your character's details.</p>
                         <form id="character-form">
                             <div id="name">
-                                <label for="character-name">Character Name:</label>
-                                <input type="text" id="character-name" name="character-name" required>
+                                <label for="character-display-name">Character Name:</label>
+                                <input type="text" id="character-display-name" name="character-display-name" required>
                             </div>
                             <div id="class">
                                 <label for="character-class">Character Class:</label>
-                                <input type="text" id="character-class" name="character-class" required>
+                                <select id="character-class" name="class" required>
+                                    <option value="">Select a class</option>
+                                    <option value="Rogue">Rogue</option>
+                                    <option value="Cleric">Cleric</option>
+                                    <option value="Paladin">Paladin</option>
+                                    <option value="Druid">Druid</option>
+                                    <option value="Bard">Bard</option>
+                                    <option value="Monk">Monk</option>
+                                    <option value="Ranger">Ranger</option>
+                                    <option value="Sorcerer">Sorcerer</option>
+                                    <option value="Warlock">Warlock</option>
+                                    <option value="Fighter">Fighter</option>
+                                    <option value="Barbarian">Barbarian</option>
+                                    <option value="Wizard">Wizard</option>
+                                </select>
                             </div>
                             <div id="level">
                                 <label for="character-level">Character Level</label>
@@ -98,12 +112,12 @@
                             <h2 id="character-display-name">Your Character name</h2>
                             <p>Level: <span id="display-level">0</span></p>
                             <p>Class: <span id="display-class">none</span></p>
-                            <img id="character-img" src="images/placeholder.jpg"
+                            <img id="display-character-image" src="images/placeholder.jpg"
                                 alt="placeholder image of character until created">
                             <div id="overall-stats">
                                 <div id="overall-hp">
                                     <label id="stats-label" for="stats">Overall HP</label>
-                                    <span id="stats">0</span>
+                                    <p id="stats">0</p>
                                 </div> <!-- End of overall-hp -->
                                 <div id="core-stats">
                                     <div class="group-1">
