@@ -1,4 +1,7 @@
 /* Main CSS for character creation and display */
+* {
+  box-sizing: border-box;
+}
 
 body {
   font-family: Arial, sans-serif;
@@ -15,6 +18,8 @@ body {
 #main-section {
   display: grid;
   grid-template-columns: 1.125fr 1.25fr;
+  gap: 1.2rem;
+  align-items: start;
 }
 
 /* #character-container {
@@ -23,12 +28,6 @@ body {
 
 #h1 {
   font-size: 3rem;
-}
-
-label {
-  font-size: 13px;
-  font-weight: 500;
-  margin: 10px;
 }
 
 form {
@@ -103,13 +102,40 @@ span {
   font-weight: 600;
 }
 
-#stats-form {
-  gap: 10px;
-  margin: 10px 0;
+/* Stats form grid layout */
+
+#stats-form > div {
+  display: grid;
+  grid-template-columns: 1fr 20px 20px 20px;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid #fff;
+  padding: 10px 0;
 }
 
 .count {
   border: 1px solid #fff;
+}
+
+#stats-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 1rem;
+}
+
+#stats-form span[id^="count-"] {
+  text-align: center;
+  width: 20px;
+}
+
+#stats-form > div:last-child {
+  border-bottom: none;
+}
+
+#stats-form span {
+  font-size: large;
+  font-weight: 200;
 }
 
 /* Counter section styling */
@@ -118,7 +144,8 @@ span {
   background-color: #5b8bb6;
   filter: drop-shadow(0 0 5px #090818);
   border-radius: 10px;
-  padding: 10px;
+  padding: 10px 15px;
+  margin: 10px 0;
 }
 
 /* Character display section styling */
@@ -185,18 +212,21 @@ span {
 
 /* Count button styling */
 .count-btn {
-  border: 1px solid;
-  width: 20px;
-  height: 20px;
-  color: #080808;
+  background: transparent;
+  color: #fff;
+  border: none;
   cursor: pointer;
-  display: inline-flex;
-  justify-content: flex-end;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
 }
 
 .count-btn:hover {
   background-color: #080808;
   color: #fff;
+  border-radius: 6px;
 }
 
 /* Character form styling */
@@ -285,13 +315,8 @@ span {
 
 #h2 {
   text-align: center;
-}
-
-#stats-form {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-  gap: 1rem;
-  margin: 1rem;
+  font-size: 1.5rem;
+  text-align: left;
 }
 
 /* Responsive styling for main section */
