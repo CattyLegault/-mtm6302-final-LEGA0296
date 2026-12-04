@@ -4,7 +4,7 @@ const $hpInput = document.getElementById("your-hp");
 const $characterImage = document.getElementById("character-img");
 const displayHP = document.getElementById("overall-hp");
 const displayHPValue = document.getElementById("stats");
-const displayName = document.getElementById("character-display-name");
+const $displayName = document.getElementById("character-display-name");
 
 // Display elements for character stats and inputs
 const $displayStrength = document.getElementById("count-strength");
@@ -22,6 +22,8 @@ const $constitutionInput = document.getElementById("constitution-stat");
 const $intelligenceInput = document.getElementById("intelligence-stat");
 const $wisdomInput = document.getElementById("wisdom-stat");
 const $charismaInput = document.getElementById("charisma-stat");
+
+// Input elements for character level and class
 const $levelInput = document.getElementById("character-level");
 const $classInput = document.getElementById("character-class");
 const $displayLevel = document.getElementById("display-level");
@@ -45,18 +47,18 @@ const classes = [
 ];
 
 const classImages = {
-  Wizard: "images/Wizard.jpg",
-  Warlock: "images/Warlock.jpg",
-  Rogue: "images/Rogue.jpg",
-  Cleric: "images/Cleric.jpg",
-  Paladin: "images/Paladin.jpg",
-  Ranger: "images/Ranger.jpg",
-  Bard: "images/Bard.jpg",
-  Monk: "images/Monk.jpg",
-  Druid: "images/Druid.jpg",
-  Sorcerer: "images/Sorcerer.jpg",
-  Fighter: "images/Fighter.jpg",
-  Barbarian: "images/Barbarian.jpg",
+  Wizard: "/images/Wizard.jpg",
+  Warlock: "/images/Warlock.jpg",
+  Rogue: "/images/Rogue.jpg",
+  Cleric: "/images/Cleric.jpg",
+  Paladin: "/images/Paladin.jpg",
+  Ranger: "/images/Ranger.jpg",
+  Bard: "/images/Bard.jpg",
+  Monk: "/images/Monk.jpg",
+  Druid: "/images/Druid.jpg",
+  Sorcerer: "/images/Sorcerer.jpg",
+  Fighter: "/images/Fighter.jpg",
+  Barbarian: "/images/Barbarian.jpg",
 };
 
 $displayName.textContent = "Your Character's Name";
@@ -80,7 +82,7 @@ function displayCharacter(character) {
   $displayWisdom.textContent = character.wisdom;
   $displayCharisma.textContent = character.charisma;
   $characterImage.src =
-    classImages[character.class] || "images/placeholder.jpg";
+    classImages[character.class] || "/images/placeholder.jpg";
   if (character.level) {
     $displayLevel.textContent = character.level;
   } else {
