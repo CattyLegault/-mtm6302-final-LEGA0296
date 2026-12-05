@@ -1,30 +1,27 @@
 // character form inputs and display elements for a web-based TTRPG player character companion tool
 
 // Input elements for character name, level, class, and HP
-const $characterNameInput = document.getElementById("character-display-name");
+const $characterNameInput = document.getElementById("character-name");
 const $levelInput = document.getElementById("character-level");
 const $classInput = document.getElementById("character-class");
-const $hpInput = document.getElementById("stats");
+const $hpInput = document.getElementById("your-hp");
 
-// character preview elements
-const $displayCharacterName = document.getElementById("character-display-name");
-const $displayLevel = document.getElementById("character-display-level");
-const $displayCharacterClass = document.getElementById(
-  "character-display-class",
+// Display elements for character name, level, class, HP, and image
+const $displayCharacterName = document.getElementById("display-character-name");
+const $displayLevel = document.getElementById("display-level");
+const $displayCharacterClass = document.getElementById("display-class");
+const $displayHP = document.getElementById("display-hp");
+const $displayCharacterImage = document.getElementById(
+  "display-character-image",
 );
-const $displayHP = document.getElementById("character-display-hp");
-const $displayCharacterImage = document.getElementById("character-img");
+const $displayStrength = document.getElementById("display-strength");
+const $displayDexterity = document.getElementById("display-dexterity");
+const $displayConstitution = document.getElementById("display-constitution");
+const $displayIntelligence = document.getElementById("display-intelligence");
+const $displayWisdom = document.getElementById("display-wisdom");
+const $displayCharisma = document.getElementById("display-charisma");
 
-// stat counter in form
-const $counter = document.getElementById("your-hp");
-const $strengthInput = document.getElementById("strength-stat");
-const $dexterityInput = document.getElementById("dexterity-stat");
-const $constitutionInput = document.getElementById("constitution-stat");
-const $intelligenceInput = document.getElementById("intelligence-stat");
-const $wisdomInput = document.getElementById("wisdom-stat");
-const $charismaInput = document.getElementById("charisma-stat");
-
-// form stat counters for each ability score
+// stat counter display
 const $strengthCounter = document.getElementById("count-strength");
 const $dexterityCounter = document.getElementById("count-dexterity");
 const $constitutionCounter = document.getElementById("count-constitution");
@@ -32,10 +29,10 @@ const $intelligenceCounter = document.getElementById("count-intelligence");
 const $wisdomCounter = document.getElementById("count-wisdom");
 const $charismaCounter = document.getElementById("count-charisma");
 
-// Button element for resetting the character form
-const $resetButton = document.getElementById("reset-btn");
+// Buttons
 const $createButton = document.getElementById("create-character-btn");
 const $saveButton = document.getElementById("save-character-btn");
+const $resetButton = document.getElementById("reset-btn");
 
 // Array of available character classes and their corresponding images
 const classes = [
@@ -70,228 +67,119 @@ const classImages = {
   Barbarian: "images/Barbarian.jpg",
 };
 
-// general function to update the character image based on the selected class
+// stat display
+function updateCharacterImage(characterClass) {
+  $displayCharacterImage.src = classImages[characterClass] || "";
+}
+
+function updateStatDisplay() {
+  $displayStrength.textContent = $strengthCounter.textContent;
+  $displayDexterity.textContent = $dexterityCounter.textContent;
+  $displayConstitution.textContent = $constitutionCounter.textContent;
+  $displayIntelligence.textContent = $intelligenceCounter.textContent;
+  $displayWisdom.textContent = $wisdomCounter.textContent;
+  $displayCharisma.textContent = $charismaCounter.textContent;
+}
+
+// generate character function
 function generateCharacter() {
   const characterName = $characterNameInput.value;
   const level = $levelInput.value;
   const characterClass = $classInput.value;
   const hp = $hpInput.value;
-
-  $displayCharacterName.textContent = characterName || "Character Name";
-  $displayLevel.textContent = level || "0";
+  $displayCharacterName.textContent = characterName || "Your Character";
+  $displayLevel.textContent = level || "1";
   $displayCharacterClass.textContent = characterClass || "none";
-  $displayHP.textContent = hp || "";
-  $displayCharacterImage.src = classImages[characterClass] || "";
+  $displayHP.textContent = hp || "0";
 
+  // Update the character image based on the selected class
   updateCharacterImage(characterClass);
-  updateStatDisplay();
 }
 
-// Function to update the character image based on the selected class
+// Update the character image based on the selected class, with a placeholder if none is selected
 function updateCharacterImage(selectedClass) {
   $displayCharacterImage.src =
     classImages[selectedClass] || "images/placeholder.jpg";
 }
 
-// update stat display based on input values
-function updateStatDisplay() {
-  $strengthCounter.textContent = $strengthInput.textContent || "0";
-  $dexterityCounter.textContent = $dexterityInput.textContent || "0";
-  $constitutionCounter.textContent = $constitutionInput.textContent || "0";
-  $intelligenceCounter.textContent = $intelligenceInput.textContent || "0";
-  $wisdomCounter.textContent = $wisdomInput.textContent || "0";
-  $charismaCounter.textContent = $charismaInput.textContent || "0";
+// Reset character display to default values
+function resetCharacterDisplay() {
+  $displayCharacterName.textContent = "Your Character";
+  $displayLevel.textContent = "1";
+  $displayCharacterClass.textContent = "none";
+  $displayHP.textContent = "0";
+  $displayCharacterImage.src = "images/placeholder.jpg";
+  updateStatDisplay();
 }
 
-// Event listener to update the character image when the class input changes
-$classInput.addEventListener("change", (event) => {
-  updateCharacterImage(event.target.value);
-});
+// Event listeners for buttons
+$createButton.addEventListener("click", generateCharacter);
+$resetButton.addEventListener("click", resetCharacterDisplay);
+$classInput.addEventListener("change", () =>
+  updateCharacterImage($classInput.value),
+);
+
+// Event listeners for stat counters
+$strengthCounter.addEventListener("input", updateStatDisplay);
+$dexterityCounter.addEventListener("input", updateStatDisplay);
+$constitutionCounter.addEventListener("input", updateStatDisplay);
+$intelligenceCounter.addEventListener("input", updateStatDisplay);
+$wisdomCounter.addEventListener("input", updateStatDisplay);
+$charismaCounter.addEventListener("input", updateStatDisplay);
+
+// Initialize stat display on page load
+updateStatDisplay();
+// Initialize character image on page load
+updateCharacterImage($classInput.value);
 
 // local storage for character data
-function saveCharacterToLocalStorage() {
+function saveCharacterData() {
   const characterData = {
     name: $characterNameInput.value,
     level: $levelInput.value,
     class: $classInput.value,
     hp: $hpInput.value,
-    strength: $strengthInput.value,
-    dexterity: $dexterityInput.value,
-    constitution: $constitutionInput.value,
-    intelligence: $intelligenceInput.value,
-    wisdom: $wisdomInput.value,
-    charisma: $charismaInput.value,
+    strength: $strengthCounter.textContent,
+    dexterity: $dexterityCounter.textContent,
+    constitution: $constitutionCounter.textContent,
+    intelligence: $intelligenceCounter.textContent,
+    wisdom: $wisdomCounter.textContent,
+    charisma: $charismaCounter.textContent,
   };
   localStorage.setItem("characterData", JSON.stringify(characterData));
 }
-// Event listener to save character data when the save button is clicked
-$saveButton.addEventListener("click", saveCharacterToLocalStorage);
 
-// Function to load character data from local storage
-function loadCharacterFromLocalStorage() {
-  const savedCharacter = localStorage.getItem("characterData");
-  if (savedCharacter) {
-    const characterData = JSON.parse(savedCharacter);
-
+function loadCharacterData() {
+  const characterData = JSON.parse(localStorage.getItem("characterData"));
+  if (characterData) {
     $characterNameInput.value = characterData.name || "";
-    $levelInput.value = characterData.level || "";
-    $classInput.value = characterData.class || "";
-    $hpInput.value = characterData.hp || "";
-
-    $strengthInput.value = characterData.strength || "0";
-    $dexterityInput.value = characterData.dexterity || "0";
-    $constitutionInput.value = characterData.constitution || "0";
-    $intelligenceInput.value = characterData.intelligence || "0";
-    $wisdomInput.value = characterData.wisdom || "0";
-    $charismaInput.value = characterData.charisma || "0";
-    generateCharacter();
+    $levelInput.value = characterData.level || "1";
+    $classInput.value = characterData.class || "none";
+    $hpInput.value = characterData.hp || "0";
+    $strengthCounter.textContent = characterData.strength || "0";
+    $dexterityCounter.textContent = characterData.dexterity || "0";
+    $constitutionCounter.textContent = characterData.constitution || "0";
+    $intelligenceCounter.textContent = characterData.intelligence || "0";
+    $wisdomCounter.textContent = characterData.wisdom || "0";
+    $charismaCounter.textContent = characterData.charisma || "0";
+    updateStatDisplay();
+    updateCharacterImage($classInput.value);
   }
 }
 
-localStorage.setItem(
-  "characterData",
-  JSON.stringify({
-    name: $characterNameInput.value,
-    level: $levelInput.value,
-    class: $classInput.value,
-    hp: $hpInput.value,
-    strength: $strengthInput.value,
-    dexterity: $dexterityInput.value,
-    constitution: $constitutionInput.value,
-    intelligence: $intelligenceInput.value,
-    wisdom: $wisdomInput.value,
-    charisma: $charismaInput.value,
-  }),
-);
+// Load character data on page load
+loadCharacterData();
 
-// create a new character and save it to local storage
-function Character() {
-  $characterNameInput.value = "";
-  $levelInput.value = "";
-  $classInput.value = "";
-  $hpInput.value = "";
-  $strengthInput.value = "";
-  $dexterityInput.value = "";
-  $constitutionInput.value = "";
-  $intelligenceInput.value = "";
-  $wisdomInput.value = "";
-  $charismaInput.value = "";
-  saveCharacterToLocalStorage();
-}
-
-$newCharacterButton.addEventListener("click", Character);
-
-// Load character data when the page loads
-window.addEventListener("load", loadCharacterFromLocalStorage);
-
-// create character
-$createCharacterButton.addEventListener("click", generateCharacter);
-
-// save character
-$saveButton.addEventListener("click", () => {
-  generateCharacter();
-  saveCharacterToLocalStorage();
-});
-
-// load character from local storage
-window.addEventListener("load", loadCharacterFromLocalStorage);
-
-// reset button
-
-$resetButton.addEventListener("click", () => {
-  $characterNameInput.value = "";
-  $levelInput.value = "";
-  $classInput.value = "";
-  $hpInput.value = "";
-
-  $strengthInput.textContent = "0";
-  $dexterityInput.textContent = "0";
-  $constitutionInput.textContent = "0";
-  $intelligenceInput.textContent = "0";
-  $wisdomInput.textContent = "0";
-  $charismaInput.textContent = "0";
-
-  $displayCharacterName.textContent = "Your Character Name";
-  $displayLevel.textContent = "0";
-  $displayClass.textContent = "none";
-  $displayHp.textContent = "0";
-
-  updateStatsDisplay();
-  updateCharacterImage();
-
-  localStorage.removeItem("characterData");
-});
-
-function saveCharacterToLocalStorage() {
-  localStorage.setItem(
-    "characterData",
-    JSON.stringify({
-      name: $characterNameInput.value,
-      level: $levelInput.value,
-      class: $classInput.value,
-      hp: $hpInput.value,
-      strength: $strengthInput.textContent,
-      dexterity: $dexterityInput.textContent,
-      constitution: $constitutionInput.textContent,
-      intelligence: $intelligenceInput.textContent,
-      wisdom: $wisdomInput.textContent,
-      charisma: $charismaInput.textContent,
-    }),
-  );
-}
-
-$displayCharacterName.textContent = "Your Character";
-$displayLevel.textContent = "0";
-$displayClass.textContent = "none";
-$displayHp.textContent = "0";
-$displayStrength.textContent = "0";
-$displayDexterity.textContent = "0";
-$displayConstitution.textContent = "0";
-$displayIntelligence.textContent = "0";
-$displayWisdom.textContent = "0";
-$displayCharisma.textContent = "0";
-
-updateCharacterImage();
-
-localStorage.removeItem("characterData");
-
-// counter
-$counterButton.addEventListener("click", () => {
-  let count = parseInt(localStorage.getItem("counter") || "0", 10);
-  count++;
-  localStorage.setItem("counter", count);
-  $counterDisplay.textContent = count;
-});
-
-// initialize counter if not already set
-if (localStorage.getItem("counter") === null) {
-  localStorage.setItem("counter", "0");
-}
-
-// increments
-$incrementCounterButton.addEventListener("click", () => {
-  let count = parseInt(localStorage.getItem("counter") || "0", 10);
-  count++;
-  localStorage.setItem("counter", count);
-  $counterDisplay.textContent = count;
-});
-
-// decrement
-$decrementCounterButton.addEventListener("click", () => {
-  let count = parseInt(localStorage.getItem("counter") || "0", 10);
-  count--;
-  localStorage.setItem("counter", count);
-  $counterDisplay.textContent = count;
-});
-
-// initialize counter display on page load
-window.addEventListener("load", () => {
-  let count = parseInt(localStorage.getItem("counter") || "0", 10);
-  $counterDisplay.textContent = count;
-});
-
-// reset counter
-$resetCounterButton.addEventListener("click", () => {
-  localStorage.setItem("counter", "0");
-  $counterDisplay.textContent = "0";
-});
+// Save character data whenever it is updated
+$createButton.addEventListener("click", saveCharacterData);
+$resetButton.addEventListener("click", saveCharacterData);
+$classInput.addEventListener("change", saveCharacterData);
+$strengthCounter.addEventListener("input", saveCharacterData);
+$dexterityCounter.addEventListener("input", saveCharacterData);
+$constitutionCounter.addEventListener("input", saveCharacterData);
+$intelligenceCounter.addEventListener("input", saveCharacterData);
+$wisdomCounter.addEventListener("input", saveCharacterData);
+$charismaCounter.addEventListener("input", saveCharacterData);
+$characterNameInput.addEventListener("input", saveCharacterData);
+$levelInput.addEventListener("input", saveCharacterData);
+$hpInput.addEventListener("input", saveCharacterData);
