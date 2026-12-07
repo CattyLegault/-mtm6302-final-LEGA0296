@@ -10,16 +10,16 @@ const $hpInput = document.getElementById("your-hp");
 const $displayCharacterName = document.getElementById("display-character-name");
 const $displayLevel = document.getElementById("display-level");
 const $displayCharacterClass = document.getElementById("display-class");
-const $displayHP = document.getElementById("stats");
+const $displayHP = document.getElementById("display-hp");
 const $displayCharacterImage = document.getElementById(
   "display-character-image",
 );
-const $displayStrength = document.getElementById("strength-stat");
-const $displayDexterity = document.getElementById("dexterity-stat");
-const $displayConstitution = document.getElementById("constitution-stat");
-const $displayIntelligence = document.getElementById("intelligence-stat");
-const $displayWisdom = document.getElementById("wisdom-stat");
-const $displayCharisma = document.getElementById("charisma-stat");
+const $displayStrength = document.getElementById("display-strength");
+const $displayDexterity = document.getElementById("display-dexterity");
+const $displayConstitution = document.getElementById("display-constitution");
+const $displayIntelligence = document.getElementById("display-intelligence");
+const $displayWisdom = document.getElementById("display-wisdom");
+const $displayCharisma = document.getElementById("display-charisma");
 
 // stat counter display
 const $strengthCounter = document.getElementById("count-strength");
@@ -133,9 +133,9 @@ function resetCharacterDisplay() {
 $createButton.addEventListener("click", generateCharacter);
 $resetButton.addEventListener("click", resetCharacterDisplay);
 $saveButton.addEventListener("click", saveCharacterData);
-$classInput.addEventListener("change", () =>
-  updateCharacterImage($classInput.value),
-);
+//$classInput.addEventListener("change", () =>
+//  updateCharacterImage($classInput.value),
+//);
 
 // Initialize stat display on page load
 updateStatDisplay();
@@ -198,7 +198,7 @@ function updateCounter(counter, display, increment, decrement) {
     let count = Number(counter.textContent);
     count++;
     counter.textContent = count;
-    display.textContent = count;
+    //display.textContent = count;
     saveCharacterData();
   });
   decrement.addEventListener("click", () => {
@@ -207,7 +207,7 @@ function updateCounter(counter, display, increment, decrement) {
       count--;
     }
     counter.textContent = count;
-    display.textContent = count;
+    //display.textContent = count;
     saveCharacterData();
   });
 }
