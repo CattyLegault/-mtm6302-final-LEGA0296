@@ -137,6 +137,16 @@ $saveButton.addEventListener("click", saveCharacterData);
 //  updateCharacterImage($classInput.value),
 //);
 
+// toggle update mode for character creation form
+const toggleButton = document.querySelector("#create-character-btn");
+toggleButton.addEventListener("click", () => {
+  document.querySelector("#character-form").classList.toggle("update-mode");
+});
+
+function toggleUpdateMode() {
+  document.querySelector("#character-form").classList.toggle("update-mode");
+}
+
 // Initialize stat display on page load
 updateStatDisplay();
 // Initialize character image on page load
