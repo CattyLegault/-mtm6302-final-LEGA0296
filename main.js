@@ -140,15 +140,18 @@ $saveButton.addEventListener("click", saveCharacterData);
 // toggle update mode for character creation button
 const toggleButton = document.querySelector("#create-character-btn");
 toggleButton.addEventListener("click", () => {
-  document.querySelector("#character-form").classList.toggle("update-mode");
+  toggleUpdateMode(toggleButton);
 });
 
-function toggleUpdateMode() {
+function toggleUpdateMode(toggleButton) {
   document.querySelector("#character-form").classList.toggle("update-mode");
-  toggleButton.setAttribute(
-    "aria-pressed",
-    document.querySelector("#character-form").classList.contains("update-mode"),
-  );
+  const isUpdateMode = document
+    .querySelector("#character-form")
+    .classList.contains("update-mode");
+  toggleButton.setAttribute("aria-pressed", isUpdateMode);
+  toggleButton.textContent = isUpdateMode
+    ? "Update Character"
+    : "Create Character";
 }
 
 // Initialize stat display on page load
