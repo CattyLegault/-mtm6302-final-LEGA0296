@@ -154,8 +154,8 @@ span {
   background-color: #5b8bb6;
   filter: drop-shadow(0 0 5px #090818);
   border-radius: 10px;
-  padding: 10px 15px;
-  margin: 10px 0;
+  padding: 10px 10px;
+  margin: 20px 0;
 }
 
 /* Character display section styling */
