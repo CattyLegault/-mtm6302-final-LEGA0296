@@ -35,3 +35,7 @@ Afterwards, the radio button is deselected. Information the app needs and rememb
 <!-- PLEASE NOTE******* (I cannot stress this enough) the image source where I grabbed the images from is for this project only. This does not reflect how I personally handle photos from a source. I tried using ChatGPT but it would not let me download the photos(odd but okay) and pexels didn't have any good sources to use-->
 
 <!-- Please also note that I used chatGPT to help provide assistance with suggestions to help me with small issues that I had trouble figuring out. The rest has still been done by me and some help from the professor. -->
+
+#Client feedback:
+
+<!-- add feedback here

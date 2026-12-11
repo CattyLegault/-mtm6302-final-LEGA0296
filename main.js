@@ -1,3 +1,5 @@
+// 1. Initialize character form inputs and display elements for a web-based TTRPG player character companion tool
+
 // character form inputs and display elements for a web-based TTRPG player character companion tool
 
 // Input elements for character name, level, class, and HP
@@ -29,11 +31,13 @@ const $intelligenceCounter = document.getElementById("count-intelligence");
 const $wisdomCounter = document.getElementById("count-wisdom");
 const $charismaCounter = document.getElementById("count-charisma");
 
+// 2. Initialize buttons for character creation, saving, and resetting
 // Buttons
 const $createButton = document.getElementById("create-character-btn");
 const $saveButton = document.getElementById("save-character-btn");
 const $resetButton = document.getElementById("reset-btn");
 
+// 3. Initialize character classes and their corresponding images
 // Array of available character classes and their corresponding images
 const classes = [
   "Wizard",
@@ -50,6 +54,7 @@ const classes = [
   "Barbarian",
 ];
 
+// 4. Initialize functions for updating character display and handling character creation/reset
 // Object mapping character classes to their corresponding image paths
 
 const classImages = {
@@ -67,6 +72,7 @@ const classImages = {
   Barbarian: "images/Barbarian.jpg",
 };
 
+// 5. Function to update the stat display based on the current counter values
 function updateStatDisplay() {
   $displayStrength.textContent = $strengthCounter.textContent;
   $displayDexterity.textContent = $dexterityCounter.textContent;
@@ -76,6 +82,11 @@ function updateStatDisplay() {
   $displayCharisma.textContent = $charismaCounter.textContent;
 }
 
+//
+
+// 6. Function to generate a character based on input values
+// This function reads the input values for character name, level, class, and HP,
+// updates the display elements accordingly, and updates the character image and stats.
 // generate character function
 function generateCharacter() {
   const characterName = $characterNameInput.value;
@@ -88,6 +99,7 @@ function generateCharacter() {
   $displayCharacterClass.textContent = characterClass || "none";
   $displayHP.textContent = hp || "0";
 
+  // 6. Update the character image and stats based on the selected class and current stat counters
   // Update the character image based on the selected class
   updateCharacterImage(characterClass);
   updateStatDisplay();
@@ -99,6 +111,7 @@ function updateCharacterImage(selectedClass) {
     classImages[selectedClass] || "images/placeholder.jpg";
 }
 
+// 7. Function to save character data to local storage
 // Reset character display to default values
 function resetCharacterDisplay() {
   // reset form input
@@ -129,6 +142,11 @@ function resetCharacterDisplay() {
   localStorage.removeItem("characterData");
 }
 
+// got the Local Storage working for character data successfully
+
+// 8. Function to load character data from local storage and populate the form and display
+// This function reads the character data from local storage, if available,
+// and updates the form inputs and display elements accordingly.
 // Event listeners for buttons
 $createButton.addEventListener("click", generateCharacter);
 $resetButton.addEventListener("click", resetCharacterDisplay);
@@ -143,6 +161,12 @@ toggleButton.addEventListener("click", () => {
   toggleUpdateMode(toggleButton);
 });
 
+// was able to toggle update mode for the character creation button successfully on click
+
+// 9. Function to toggle update mode for the character creation button
+// This function toggles the "update-mode" class on the character form,
+// updates the aria-pressed attribute, and changes the button text accordingly.
+// managed to toggle update mode for character creation button
 function toggleUpdateMode(toggleButton) {
   document.querySelector("#character-form").classList.toggle("update-mode");
   const isUpdateMode = document
@@ -154,6 +178,9 @@ function toggleUpdateMode(toggleButton) {
     : "Create Character";
 }
 
+// 10. Initialize the page with the current character data and stat display
+// This ensures that the stat counters, character image, and form inputs reflect
+// the saved character data when the page is loaded.
 // Initialize stat display on page load
 updateStatDisplay();
 // Initialize character image on page load
@@ -177,6 +204,8 @@ function saveCharacterData() {
   localStorage.setItem("characterData", JSON.stringify(characterData));
 }
 
+// 11. Function to update the stat counters when the user interacts with the increment/decrement buttons
+// This function ensures that the displayed stat values are updated and saved to local storage.
 function loadCharacterData() {
   const characterData = JSON.parse(localStorage.getItem("characterData"));
   if (characterData) {
@@ -194,6 +223,10 @@ function loadCharacterData() {
   }
 }
 
+// I was able to finally get this fixed by ensuring that the character data is loaded and the stat counters are initialized correctly on page load.
+
+// 12. Initialize the stat counters with the current values from the display elements
+// This ensures that the increment/decrement buttons reflect the correct starting values.
 // Load character data on page load
 loadCharacterData();
 
@@ -210,6 +243,8 @@ $characterNameInput.addEventListener("input", saveCharacterData);
 $levelInput.addEventListener("input", saveCharacterData);
 $hpInput.addEventListener("input", saveCharacterData);
 
+// 13. Function to handle the increment and decrement button clicks for each stat
+// This function updates the counter display and saves the character data whenever a button is clicked.
 function updateCounter(counter, display, increment, decrement) {
   increment.addEventListener("click", () => {
     let count = Number(counter.textContent);
@@ -229,6 +264,8 @@ function updateCounter(counter, display, increment, decrement) {
   });
 }
 
+// 14. Initialize the stat counters with the current values from the display elements
+// This ensures that the increment/decrement buttons start with the correct values.
 updateCounter(
   $strengthCounter,
   $displayStrength,
@@ -265,3 +302,6 @@ updateCounter(
   document.getElementById("increment-charisma"),
   document.getElementById("decrement-charisma"),
 );
+
+// Got some help from the professor with the counter update logic to ensure the increment and decrement buttons correctly update the stat counters and save the character data.
+// End of counter update logic
